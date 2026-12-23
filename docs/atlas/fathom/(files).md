@@ -1,5 +1,7 @@
-<!-- fathom:card -->
+<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
 # `fathom/(files)`
+
+_Last updated 2026-12-23 at `0f25a14`._
 
 🟢 **Low 24** · 292 lines in 2 files
 

@@ -1,5 +1,7 @@
-<!-- fathom:folder -->
+<!-- fathom:folder updated=2026-12-23 sha=0f25a14 -->
 # `fathom/domain/`
+
+_Last updated 2026-12-23 at `0f25a14`._
 
 > The pydantic data models and enumerations of the risk model, the code read, the ratings and heat map, a judgement, the atlas and a CI run; every invariant is a validator.
 

@@ -17,6 +17,7 @@ from fathom.domain.atlas import (
     IndexRow,
     ModuleCard,
     PageRow,
+    Stamp,
 )
 from fathom.domain.policy import (
     BANDS,
@@ -46,6 +47,7 @@ from fathom.use_cases.rules.atlas import (
     FOLDER_MARKER,
     INDEX,
     card_link,
+    stamped,
 )
 from fathom.use_cases.rules.heatmap import (
     band,
@@ -516,13 +518,21 @@ def page_row(
     return linked_name(row.name, row.link), risk, code_list([label.value for label, _ in row.labels])
 
 
+def updated_line(
+    stamp: Optional[Stamp],
+) -> str:
+    """The line that says when a page last changed, and a blank line after it; none for an unstamped page."""
+    return "_Last updated %s at `%s`._\n\n" % (stamp.updated_at, stamp.sha) if stamp is not None else ""
+
+
 class MarkdownAtlasPresenter(Rendered, AtlasPresenter):
     def card(
         self,
         card: ModuleCard,
     ) -> str:
         fields = {
-            "marker": CARD_MARKER,
+            "marker": stamped(CARD_MARKER, card.stamp),
+            "updated": updated_line(card.stamp),
             "name": markdown_name(card.module),
             "scores": scores_line(card),
             "aspects": aspect_table(card.scores),
@@ -544,7 +554,12 @@ class MarkdownAtlasPresenter(Rendered, AtlasPresenter):
             "repo": index.repo,
             "ref": index.ref,
             "sha": index.sha,
-            "generated_at": index.generated_at,
+            "updated": updated_line(
+                Stamp(
+                    updated_at=index.generated_at,
+                    sha=index.sha,
+                ),
+            ),
             "summary": quoted(index.summary),
             "diagram": link_target(index.diagram),
             "riskiest": riskiest_view(index.riskiest),
@@ -558,7 +573,8 @@ class MarkdownAtlasPresenter(Rendered, AtlasPresenter):
         page: FolderPage,
     ) -> str:
         fields = {
-            "marker": FOLDER_MARKER,
+            "marker": stamped(FOLDER_MARKER, page.stamp),
+            "updated": updated_line(page.stamp),
             "name": markdown_name(page.folder + "/"),
             "summary": quoted(page.summary),
             "table": table(RISK_TABLE_HEAD, [page_row(row) for row in page.rows]),

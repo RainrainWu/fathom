@@ -3,7 +3,10 @@
 import pytest
 from pytest_lazy_fixtures import lf
 
-from fathom.domain.atlas import CardLink
+from fathom.domain.atlas import (
+    CardLink,
+    Stamp,
+)
 from fathom.domain.policy import Aspect
 from fathom.domain.rating import (
     Label,
@@ -22,8 +25,10 @@ from fathom.use_cases.rules.atlas import (
     module_card,
     page_folders,
     page_path,
+    page_stamp,
     page_summary,
     stale_pages,
+    stamped,
     summary_key,
 )
 from fathom.use_cases.rules.heatmap import band
@@ -273,7 +278,7 @@ class TestStalePages:
         listed = ["a.md", "b.md", "notes.md", "README.md", "img.svg", "x/c.py.md", "x/README.md", "y/README.md"]
         texts = {
             "a.md": CARD_MARKER + "\n",
-            "b.md": CARD_MARKER + "\n",
+            "b.md": "<!-- fathom:card updated=2026-12-23 sha=abc1234 -->\n",
             "notes.md": "# mine\n" + CARD_MARKER,
             "README.md": "<!-- fathom:atlas fingerprint=0123456789ab -->\n",
             "x/c.py.md": CARD_MARKER + "\n",
@@ -281,6 +286,37 @@ class TestStalePages:
             "y/README.md": "# my own notes\n",
         }
         assert stale_pages(listed, texts, {"a.md"}) == ["b.md", "x/README.md", "x/c.py.md"]
+
+
+class TestPageStamps:
+    """A page's marker carries when it last changed, and reads back; a page without one has no stamp."""
+
+    @pytest.mark.parametrize("marker", [CARD_MARKER, FOLDER_MARKER], ids=["card", "folder page"])
+    def test_a_stamped_marker_reads_back(
+        self,
+        marker,
+    ):
+        stamp = Stamp(
+            updated_at="2026-12-23",
+            sha="abc1234",
+        )
+        assert page_stamp(stamped(marker, stamp) + "\n# `src/`\n") == stamp
+
+    @pytest.mark.parametrize(
+        "text",
+        [CARD_MARKER + "\n# `src`\n", "# my own notes\n", "", None],
+        ids=["unstamped", "not fathom's", "empty", "no page"],
+    )
+    def test_other_pages_have_no_stamp(
+        self,
+        text,
+    ):
+        assert page_stamp(text) is None
+
+    def test_an_unstamped_page_keeps_its_plain_marker(
+        self,
+    ):
+        assert stamped(CARD_MARKER, None) == CARD_MARKER
 
 
 @pytest.mark.parametrize("ratings", [lf("deep_ratings")], indirect=True)

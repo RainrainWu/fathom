@@ -1,5 +1,7 @@
-<!-- fathom:card -->
+<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
 # `fathom/domain/run.py`
+
+_Last updated 2026-12-23 at `0f25a14`._
 
 🟡 **Moderate 37** · 51 lines in 1 file
 

@@ -45,6 +45,13 @@ class CardLink(BaseModel):
     link: Optional[str] = None
 
 
+class Stamp(BaseModel):
+    """When a page last changed: the date and the commit of the rating that changed it."""
+
+    updated_at: str
+    sha: str
+
+
 class ModuleCard(BaseModel):
     """One module's card: scores, size, labels, dependencies both ways, tests, untested functions and hot spots."""
 
@@ -62,6 +69,7 @@ class ModuleCard(BaseModel):
     untested: list[ModuleFunction] = []  # largest first
     more_untested: Count = 0
     hot_spots: list[ModuleFunction] = []  # the longest and most complex, worst first
+    stamp: Optional[Stamp] = None
 
 
 class IndexRow(BaseModel):
@@ -110,6 +118,7 @@ class FolderPage(BaseModel):
     summary: Summary = None
     index: str  # the atlas's root page, relative to this page
     rows: list[PageRow] = []
+    stamp: Optional[Stamp] = None
 
 
 class AtlasUpdate(BaseModel):

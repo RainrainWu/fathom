@@ -81,7 +81,7 @@ class TestRiskHeatMap:
         )
         assert "](risk-heatmap.svg)" in (atlas / "README.md").read_text()
         assert (atlas / "risk-heatmap.svg").exists()
-        assert (atlas / "src.md").read_text().startswith("<!-- fathom:card -->")
+        assert (atlas / "src.md").read_text().startswith("<!-- fathom:card updated=")
         assert "`src" in action.summary.read_text()
         assert set(action.outputs()) == {"output-dir", "result", "changed"}
         assert (

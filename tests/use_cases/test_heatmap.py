@@ -31,7 +31,10 @@ from fathom.use_cases.heatmap import (
     signals_of,
     summarize_heatmap,
 )
-from fathom.use_cases.rules.atlas import CARD_MARKER
+from fathom.use_cases.rules.atlas import (
+    CARD_MARKER,
+    stamped,
+)
 from tests.use_cases.fakes import MemoryGit
 
 
@@ -559,6 +562,57 @@ class TestPublishAtlas:
             publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
         assert memory_fs.read_text(atlas_folder + "/README.md") == "# Our docs\n"
         fs.write_text.assert_not_called()
+
+
+@pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)
+@pytest.mark.parametrize("diagram_presenter", [lf("diagram_replies")], indirect=True)
+class TestPageStamps:
+    """A page carries the date and commit it last changed at, kept by a later rating that doesn't change it."""
+
+    def test_a_later_rating_that_changes_nothing_keeps_the_stamps(
+        self,
+        fs,
+        memory_fs,
+        diagram_presenter,
+        atlas_presenter,
+        heatmap,
+        policy,
+        atlas_folder,
+    ):
+        atlas_presenter.card.side_effect = lambda card: "%s\n# %s\n" % (stamped(CARD_MARKER, card.stamp), card.module)
+        publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
+        later = heatmap.model_copy(update={"sha": "def5678", "generated_at": "2027-01-04"})
+        update = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {})
+        assert update.written == []
+        assert memory_fs.read_text(atlas_folder + "/tools.md").startswith(
+            "<!-- fathom:card updated=%s sha=abc1234 -->" % heatmap.generated_at
+        )
+
+    def test_a_changed_page_takes_the_new_stamp(
+        self,
+        fs,
+        memory_fs,
+        diagram_presenter,
+        atlas_presenter,
+        heatmap,
+        policy,
+        atlas_folder,
+    ):
+        atlas_presenter.card.side_effect = lambda card: "%s\n# %s\n" % (stamped(CARD_MARKER, card.stamp), card.module)
+        publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
+        atlas_presenter.card.side_effect = lambda card: (
+            "%s\n# %s, changed\n"
+            % (
+                stamped(CARD_MARKER, card.stamp),
+                card.module,
+            )
+        )
+        later = heatmap.model_copy(update={"sha": "def5678", "generated_at": "2027-01-04"})
+        update = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {})
+        assert "tools.md" in update.written
+        assert memory_fs.read_text(atlas_folder + "/tools.md") == (
+            "<!-- fathom:card updated=2027-01-04 sha=def5678 -->\n# tools, changed\n"
+        )
 
 
 @pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)

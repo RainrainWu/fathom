@@ -1,5 +1,7 @@
-<!-- fathom:card -->
+<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
 # `fathom/external/languages.py`
+
+_Last updated 2026-12-23 at `0f25a14`._
 
 🟢 **Low 13** · 472 lines in 1 file
 
@@ -17,7 +19,7 @@
 | Label | Points | Aspect | Evidence |
 |---|---|---|---|
 | 💼 `core-dependency` | `█▏` 5.6 | Business Impact, Side Effects | 1 module depends on it |
-| 💼 `large-module` | `█` 4.8 | Business Impact | 7% of the repository's code |
+| 💼 `large-module` | `█` 4.7 | Business Impact | 7% of the repository's code |
 | 🧪 `narrow-tests` | `▎` 1.3 | Unverified | its linked tests reach one scale at most |
 
 Minor: 🌀 `tangled` 0.5, 🌀 `intricate-logic` 0.3.

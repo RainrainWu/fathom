@@ -1,7 +1,9 @@
-<!-- fathom:card -->
+<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
 # `fathom/domain/atlas.py`
 
-🟠 **High 66** · 98 lines in 1 file
+_Last updated 2026-12-23 at `0f25a14`._
+
+🟠 **High 66** · 104 lines in 1 file
 
 | Aspect | Score |
 |---|---|
@@ -19,7 +21,7 @@
 | 🧪 `untested` | `███████████▌` 57.8 | Unverified | 0 of 1 function linked to tests |
 | 💼 `core-dependency` | `█▍` 7.1 | Business Impact, Side Effects | 2 modules depend on it |
 
-Minor: 💼 `large-module` 0.6, 🌀 `tangled` 0.1.
+Minor: 💼 `large-module` 0.7, 🌀 `tangled` 0.1.
 
 ## Depends on
 
@@ -40,10 +42,10 @@ Functions no test reaches, largest first:
 
 | Function | Where | Lines | Complexity |
 |---|---|---|---|
-| `changed` | `fathom/domain/atlas.py:122` | 4 | 2 |
+| `changed` | `fathom/domain/atlas.py:131` | 4 | 2 |
 
 ## Hot spots
 
 | Function | Where | Lines | Complexity |
 |---|---|---|---|
-| `changed` | `fathom/domain/atlas.py:122` | 4 | 2 |
+| `changed` | `fathom/domain/atlas.py:131` | 4 | 2 |

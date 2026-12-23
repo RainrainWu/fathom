@@ -1,5 +1,7 @@
-<!-- fathom:card -->
+<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
 # `fathom/external/agent_guard.py`
+
+_Last updated 2026-12-23 at `0f25a14`._
 
 🟡 **Moderate 31** · 109 lines in 1 file
 
@@ -21,7 +23,7 @@
 | 🌀 `intricate-logic` | `▋` 3.1 | Entropy | 1 of 6 functions over complexity 15, mean 6.7 |
 | 🌀 `silent-failures` | `▌` 2.3 | Entropy | 1 broad and 0 swallowed exception handlers |
 
-Minor: 💼 `large-module` 1.2, 🌀 `tangled` 0.4.
+Minor: 💼 `large-module` 1.1, 🌀 `tangled` 0.4.
 
 ## Depends on
 
