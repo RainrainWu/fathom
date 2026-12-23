@@ -8,6 +8,7 @@ from typing import (
 from pydantic import (
     BaseModel,
     BeforeValidator,
+    ConfigDict,
 )
 
 from fathom.domain.policy import (
@@ -46,7 +47,11 @@ class CardLink(BaseModel):
 
 
 class Stamp(BaseModel):
-    """When a page last changed: the date and the commit of the rating that changed it."""
+    """The snapshot a page was written from: the date and the commit of its rating."""
+
+    model_config = ConfigDict(
+        frozen=True,
+    )
 
     updated_at: str
     sha: str

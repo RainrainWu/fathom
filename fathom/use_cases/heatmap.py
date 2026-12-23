@@ -6,7 +6,6 @@ from collections import (
     defaultdict,
 )
 from collections.abc import (
-    Callable,
     Mapping,
     Sequence,
 )
@@ -87,7 +86,6 @@ from fathom.use_cases.rules.atlas import (
     module_card,
     page_folders,
     page_path,
-    page_stamp,
     stale_pages,
     summary_key,
 )
@@ -657,36 +655,19 @@ def atlas_pages(
     summaries: Mapping[str, str],
     texts: Mapping[str, str],
 ) -> dict[str, str]:
-    """{path in the atlas: text} of every card and folder page; a folder keeps its summary when `summaries` has none."""
+    """{path in the atlas: text} of every page, stamped with the rating's snapshot; a folder keeps its summary."""
     carded, pages = {module.name for module in heatmap.modules}, {}
     stamp = Stamp(
         updated_at=heatmap.generated_at,
         sha=heatmap.sha,
     )
     for module in heatmap.modules:
-        card, path = module_card(module, carded, policy), card_path(module.name)
-        pages[path] = stamped_page(
-            lambda at: presenter.card(card.model_copy(update={"stamp": at})), texts.get(path), stamp
-        )
+        card = module_card(module, carded, policy).model_copy(update={"stamp": stamp})
+        pages[card_path(module.name)] = presenter.card(card)
     for folder in page_folders(heatmap):
-        path = page_path(folder)
-        page = folder_page(folder, heatmap.modules, folder_summary(folder, summaries, texts.get(path)))
-        pages[path] = stamped_page(
-            lambda at: presenter.folder_page(page.model_copy(update={"stamp": at})), texts.get(path), stamp
-        )
+        page = folder_page(folder, heatmap.modules, folder_summary(folder, summaries, texts.get(page_path(folder))))
+        pages[page_path(folder)] = presenter.folder_page(page.model_copy(update={"stamp": stamp}))
     return pages
-
-
-def stamped_page(
-    render: Callable[[Stamp], str],
-    previous: Optional[str],
-    stamp: Stamp,
-) -> str:
-    """The page `render` makes with `stamp`, or the `previous` text when only its stamp would change."""
-    kept = page_stamp(previous)
-    if kept is not None and render(kept) == previous:
-        return previous
-    return render(stamp)
 
 
 def publish_atlas(

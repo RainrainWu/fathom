@@ -269,7 +269,7 @@ class TestMarkdownAtlasPresenter:
         assert "\n\nMinor: " + ", ".join(f"{label_name(label)} {label.weight:.1f}" for label in card.minor) in text
         assert "\n\nMinor: 🧪 `untested` 20.0" in text
 
-    def test_a_stamped_card_says_when_it_last_changed(
+    def test_a_stamped_card_names_its_snapshot(
         self,
         rating,
         policy,
@@ -286,9 +286,7 @@ class TestMarkdownAtlasPresenter:
         text = MarkdownAtlasPresenter(
             renderer,
         ).card(card)
-        assert text.startswith(
-            "<!-- fathom:card updated=2026-12-23 sha=abc1234 -->\n# `src/api`\n\n_Last updated 2026-12-23 at `abc1234`._\n\n"
-        )
+        assert text.startswith("<!-- fathom:card -->\n# `src/api`\n\n_Last updated 2026-12-23 at `abc1234`._\n\n")
 
     def test_the_index_rolls_up_each_folder(
         self,

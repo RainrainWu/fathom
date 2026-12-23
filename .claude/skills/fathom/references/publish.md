@@ -31,17 +31,17 @@ and number so colour is never the only signal; N/A is grey. `FATHOM` is the comm
 folder (no judgement, or none for it) keeps the one its page shows, checked again; a page without one starts with the
 table.
 
-**Last updated.** Every page says under its title when it last changed: "_Last updated 2026-12-23 at `abc1234`._",
-the date and commit of the rating that changed it. A card or folder page keeps that stamp in its marker
-(`<!-- fathom:card updated=2026-12-23 sha=abc1234 -->`).
+**Last updated.** Every page says under its title which snapshot fathom last wrote it from: "_Last updated
+2026-12-23 at `abc1234`._", the date and commit of the rating. A hand edit is not an update: the next refresh
+rewrites the page.
 
-**Refreshing.** A refresh rewrites only the pages whose content changed. A page that would differ only in its stamp
-keeps its text, and its stamp with it. The root page keeps a fingerprint of the repository's name, ref, ratings,
-labels, summary and cards, and is rewritten, with the SVG, only when it changes. So a scheduled refresh with nothing
-new opens no pull request.
+**Refreshing.** Each page is rewritten when its text changes. A rating of a new commit, or a new day, stamps every
+page, so a scheduled refresh opens a pull request each time it rates a new commit. A second refresh of the same
+snapshot writes nothing. The root page keeps a fingerprint of the repository's name, ref, ratings, labels, summary
+and cards, and is rewritten, with the SVG, only when it changes.
 
 **What it never touches.** A card or folder page whose module or folder is gone is deleted, but only a Markdown file
-that starts with a `<!-- fathom:card` or `<!-- fathom:folder` marker is ever rewritten or deleted, so the folder can
+that starts with `<!-- fathom:card -->` or `<!-- fathom:folder -->` is ever rewritten or deleted, so the folder can
 hold pages of your own. A `README.md` in the atlas folder that fathom didn't write stops the run.
 
 **Pointing people and agents to it.** fathom never edits your README or `AGENTS.md`. Add a line of your own, for

@@ -1,7 +1,7 @@
-<!-- fathom:folder updated=2026-12-23 sha=0f25a14 -->
+<!-- fathom:folder -->
 # `fathom/external/`
 
-_Last updated 2026-12-23 at `0f25a14`._
+_Last updated 2026-12-23 at `315bdbf`._
 
 > The gateways to git, GitHub Actions, Claude Code, coverage reports, source languages, files, templates, the environment and the clock, plus the click command line that wires them and the CI agent's guard hook.
 

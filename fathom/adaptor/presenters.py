@@ -47,7 +47,6 @@ from fathom.use_cases.rules.atlas import (
     FOLDER_MARKER,
     INDEX,
     card_link,
-    stamped,
 )
 from fathom.use_cases.rules.heatmap import (
     band,
@@ -531,7 +530,7 @@ class MarkdownAtlasPresenter(Rendered, AtlasPresenter):
         card: ModuleCard,
     ) -> str:
         fields = {
-            "marker": stamped(CARD_MARKER, card.stamp),
+            "marker": CARD_MARKER,
             "updated": updated_line(card.stamp),
             "name": markdown_name(card.module),
             "scores": scores_line(card),
@@ -573,7 +572,7 @@ class MarkdownAtlasPresenter(Rendered, AtlasPresenter):
         page: FolderPage,
     ) -> str:
         fields = {
-            "marker": stamped(FOLDER_MARKER, page.stamp),
+            "marker": FOLDER_MARKER,
             "updated": updated_line(page.stamp),
             "name": markdown_name(page.folder + "/"),
             "summary": quoted(page.summary),

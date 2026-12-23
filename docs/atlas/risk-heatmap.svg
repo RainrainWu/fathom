@@ -1,88 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
-<title id="t">fathom risk heat map</title><desc id="d">Tile area is lines of code; colour is the overall risk band at 0f25a14.</desc>
+<title id="t">fathom risk heat map</title><desc id="d">Tile area is lines of code; colour is the overall risk band at 315bdbf.</desc>
 <style>.t{fill:#e6edf3}</style>
 <rect width="960" height="540" rx="6" fill="#0d1117"/>
-<g><title>fathom/use_cases: overall 61 (High), 2693 lines. Business Impact 82 · Side Effects 41 · Entropy 13 · Unverified 26. Why: core-dependency, large-module, untested</title>
-<rect x="2.0" y="2.0" width="358.3" height="536.0" rx="4" fill="#ec835a" fill-opacity="0.35" stroke="#ec835a" stroke-width="2"/>
+<g><title>fathom/use_cases: overall 60 (High), 2655 lines. Business Impact 82 · Side Effects 41 · Entropy 11 · Unverified 26. Why: core-dependency, large-module, untested</title>
+<rect x="2.0" y="2.0" width="355.2" height="536.0" rx="4" fill="#ec835a" fill-opacity="0.35" stroke="#ec835a" stroke-width="2"/>
 <text class="t" x="10.0" y="22.0" font-size="13" font-weight="600">fathom/use_cases</text>
-<text class="t" x="10.0" y="39.0" font-size="12">▲ 61 · 2.7k</text>
+<text class="t" x="10.0" y="39.0" font-size="12">▲ 60 · 2.7k</text>
 </g>
-<g><title>fathom/adaptor: overall 20 (Low), 500 lines. Business Impact 17 · Side Effects 5 · Entropy 4 · Unverified 25. Why: untested, narrow-tests, core-dependency</title>
-<rect x="364.3" y="2.0" width="184.8" height="188.4" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="372.3" y="22.0" font-size="13" font-weight="600">fathom/adaptor</text>
-<text class="t" x="372.3" y="39.0" font-size="12">✓ 20 · 500</text>
+<g><title>fathom/adaptor: overall 20 (Low), 499 lines. Business Impact 17 · Side Effects 5 · Entropy 4 · Unverified 25. Why: untested, narrow-tests, core-dependency</title>
+<rect x="361.2" y="2.0" width="185.7" height="188.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="369.2" y="22.0" font-size="13" font-weight="600">fathom/adaptor</text>
+<text class="t" x="369.2" y="39.0" font-size="12">✓ 20 · 499</text>
 </g>
 <g><title>fathom/external/languages.py: overall 13 (Low), 472 lines. Business Impact 17 · Side Effects 5 · Entropy 3 · Unverified 5. Why: core-dependency, large-module, narrow-tests</title>
-<rect x="364.3" y="194.4" width="184.8" height="177.7" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="372.3" y="214.4" font-size="13" font-weight="600">external/languages.py</text>
-<text class="t" x="372.3" y="231.4" font-size="12">✓ 13 · 472</text>
+<rect x="361.2" y="194.2" width="185.7" height="177.8" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="369.2" y="214.2" font-size="13" font-weight="600">external/languages.py</text>
+<text class="t" x="369.2" y="231.2" font-size="12">✓ 13 · 472</text>
 </g>
 <g><title>fathom/external/cli.py: overall 12 (Low), 431 lines. Business Impact 16 · Side Effects 8 · Entropy 7 · Unverified 2. Why: core-dependency, large-module, tangled</title>
-<rect x="364.3" y="376.1" width="184.8" height="161.9" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="372.3" y="396.1" font-size="13" font-weight="600">external/cli.py</text>
-<text class="t" x="372.3" y="413.1" font-size="12">✓ 12 · 431</text>
+<rect x="361.2" y="376.0" width="185.7" height="162.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="369.2" y="396.0" font-size="13" font-weight="600">external/cli.py</text>
+<text class="t" x="369.2" y="413.0" font-size="12">✓ 12 · 431</text>
 </g>
 <g><title>fathom/domain/policy.py: overall 33 (Moderate), 398 lines. Business Impact 43 · Side Effects 20 · Entropy 1 · Unverified 25. Why: core-dependency, untested, large-module</title>
-<rect x="553.1" y="2.0" width="151.7" height="181.7" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
-<text class="t" x="561.1" y="22.0" font-size="13" font-weight="600">domain/policy.py</text>
-<text class="t" x="561.1" y="39.0" font-size="12">! 33 · 398</text>
+<rect x="550.8" y="2.0" width="152.6" height="181.7" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
+<text class="t" x="558.8" y="22.0" font-size="13" font-weight="600">domain/policy.py</text>
+<text class="t" x="558.8" y="39.0" font-size="12">! 33 · 398</text>
 </g>
 <g><title>fathom/domain/rating.py: overall 80 (Critical), 347 lines. Business Impact 60 · Side Effects 30 · Entropy 24 · Unverified 100. Why: untested, core-dependency, silent-failures</title>
-<rect x="708.8" y="2.0" width="131.8" height="181.7" rx="4" fill="#d03b3b" fill-opacity="0.35" stroke="#d03b3b" stroke-width="2"/>
-<text class="t" x="716.8" y="22.0" font-size="13" font-weight="600">domain/rating.py</text>
-<text class="t" x="716.8" y="39.0" font-size="12">✕ 80 · 347</text>
+<rect x="707.4" y="2.0" width="132.5" height="181.7" rx="4" fill="#d03b3b" fill-opacity="0.35" stroke="#d03b3b" stroke-width="2"/>
+<text class="t" x="715.4" y="22.0" font-size="13" font-weight="600">domain/rating.py</text>
+<text class="t" x="715.4" y="39.0" font-size="12">✕ 80 · 347</text>
 </g>
 <g><title>fathom/external/claude_code.py: overall 12 (Low), 300 lines. Business Impact 14 · Side Effects 15 · Entropy 4 · Unverified 5. Why: core-dependency, writes-data, launches-jobs</title>
-<rect x="844.6" y="2.0" width="113.4" height="181.7" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="852.6" y="22.0" font-size="13" font-weight="600">external/clau…</text>
-<text class="t" x="852.6" y="39.0" font-size="12">✓ 12 · 300</text>
+<rect x="844.0" y="2.0" width="114.0" height="181.7" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="852.0" y="22.0" font-size="13" font-weight="600">external/clau…</text>
+<text class="t" x="852.0" y="39.0" font-size="12">✓ 12 · 300</text>
 </g>
 <g><title>fathom/(files): overall 24 (Low), 292 lines. Business Impact 32 · Side Effects 15 · Entropy 2 · Unverified 14. Why: core-dependency, untested, large-module</title>
-<rect x="553.1" y="187.7" width="139.7" height="143.6" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="561.1" y="207.7" font-size="13" font-weight="600">fathom/(files)</text>
-<text class="t" x="561.1" y="224.7" font-size="12">✓ 24 · 292</text>
+<rect x="550.8" y="187.7" width="140.5" height="143.6" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="558.8" y="207.7" font-size="13" font-weight="600">fathom/(files)</text>
+<text class="t" x="558.8" y="224.7" font-size="12">✓ 24 · 292</text>
 </g>
 <g><title>fathom/external/language_profiles.py: overall 21 (Low), 231 lines. Business Impact 22 · Side Effects 20 · Entropy 18 · Unverified 20. Why: core-dependency, large-module</title>
-<rect x="553.1" y="335.3" width="139.7" height="112.8" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="561.1" y="355.3" font-size="13" font-weight="600">external/language…</text>
-<text class="t" x="561.1" y="372.3" font-size="12">✓ 21 · 231</text>
+<rect x="550.8" y="335.3" width="140.5" height="112.8" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="558.8" y="355.3" font-size="13" font-weight="600">external/language…</text>
+<text class="t" x="558.8" y="372.3" font-size="12">✓ 21 · 231</text>
 </g>
 <g><title>fathom/external/filesystem.py: overall 16 (Low), 178 lines. Business Impact 21 · Side Effects 23 · Entropy 1 · Unverified 5. Why: writes-data, core-dependency, narrow-tests</title>
-<rect x="553.1" y="452.0" width="139.7" height="86.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="561.1" y="472.0" font-size="13" font-weight="600">external/filesyst…</text>
-<text class="t" x="561.1" y="489.0" font-size="12">✓ 16 · 178</text>
+<rect x="550.8" y="452.0" width="140.5" height="86.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="558.8" y="472.0" font-size="13" font-weight="600">external/filesyst…</text>
+<text class="t" x="558.8" y="489.0" font-size="12">✓ 16 · 178</text>
 </g>
 <g><title>fathom/external/git.py: overall 8 (Low), 140 lines. Business Impact 11 · Side Effects 8 · Entropy 1 · Unverified 5. Why: core-dependency, large-module, narrow-tests</title>
-<rect x="696.9" y="187.7" width="95.5" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
-<text class="t" x="704.9" y="207.7" font-size="13" font-weight="600">external/g…</text>
-<text class="t" x="704.9" y="224.7" font-size="12">✓ 8 · 140</text>
+<rect x="695.4" y="187.7" width="96.1" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<text class="t" x="703.4" y="207.7" font-size="13" font-weight="600">external/gi…</text>
+<text class="t" x="703.4" y="224.7" font-size="12">✓ 8 · 140</text>
 </g>
 <g><title>fathom/external/cobertura.py: overall 10 (Low), 121 lines. Business Impact 11 · Side Effects 5 · Entropy 4 · Unverified 10. Why: core-dependency, large-module</title>
-<rect x="796.4" y="187.7" width="82.0" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<rect x="795.4" y="187.7" width="82.5" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>.github: overall 3 (Low), 112 lines. Business Impact 1 · Side Effects 3 · Entropy 2 · Unverified N/A. Why: calls-services</title>
-<rect x="882.4" y="187.7" width="75.6" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<rect x="881.9" y="187.7" width="76.1" height="98.2" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>fathom/external/agent_guard.py: overall 31 (Moderate), 109 lines. Business Impact 38 · Side Effects 10 · Entropy 28 · Unverified 0. Why: business-critical, core-dependency, intricate-logic</title>
-<rect x="696.9" y="289.9" width="86.5" height="83.5" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
+<rect x="695.4" y="289.9" width="88.0" height="82.6" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
 </g>
-<g><title>fathom/domain/atlas.py: overall 66 (High), 104 lines. Business Impact 20 · Side Effects 10 · Entropy 1 · Unverified 100. Why: untested, core-dependency</title>
-<rect x="696.9" y="377.4" width="86.5" height="79.5" rx="4" fill="#ec835a" fill-opacity="0.35" stroke="#ec835a" stroke-width="2"/>
+<g><title>fathom/domain/atlas.py: overall 14 (Low), 108 lines. Business Impact 20 · Side Effects 10 · Entropy 1 · Unverified 5. Why: core-dependency, narrow-tests, large-module</title>
+<rect x="695.4" y="376.4" width="88.0" height="81.8" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>fathom/external/coverprofile.py: overall 8 (Low), 60 lines. Business Impact 10 · Side Effects 5 · Entropy 1 · Unverified 5. Why: core-dependency, narrow-tests</title>
-<rect x="696.9" y="460.9" width="86.5" height="77.1" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<rect x="695.4" y="462.2" width="88.0" height="75.8" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>fathom/external/environment.py: overall 13 (Low), 55 lines. Business Impact 19 · Side Effects 10 · Entropy 1 · Unverified 5. Why: core-dependency, narrow-tests</title>
-<rect x="787.4" y="289.9" width="83.3" height="80.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<rect x="787.3" y="289.9" width="83.3" height="80.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>fathom/domain/run.py: overall 37 (Moderate), 51 lines. Business Impact 46 · Side Effects 25 · Entropy 16 · Unverified 20. Why: core-dependency</title>
 <rect x="874.7" y="289.9" width="83.3" height="80.0" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
 </g>
 <g><title>fathom/external/templates.py: overall 8 (Low), 49 lines. Business Impact 10 · Side Effects 5 · Entropy 1 · Unverified 5. Why: core-dependency, narrow-tests</title>
-<rect x="787.4" y="373.9" width="83.3" height="80.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
+<rect x="787.3" y="373.9" width="83.3" height="80.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>
 </g>
 <g><title>fathom/domain/errors.py: overall 42 (Moderate), 33 lines. Business Impact 55 · Side Effects 30 · Entropy 6 · Unverified 25. Why: core-dependency, untested, intricate-logic</title>
-<rect x="787.4" y="458.0" width="83.3" height="80.0" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
+<rect x="787.3" y="458.0" width="83.3" height="80.0" rx="4" fill="#fab219" fill-opacity="0.35" stroke="#fab219" stroke-width="2"/>
 </g>
 <g><title>fathom/external/github_actions.py: overall 8 (Low), 31 lines. Business Impact 10 · Side Effects 5 · Entropy 1 · Unverified 5. Why: core-dependency, narrow-tests</title>
 <rect x="874.7" y="373.9" width="83.3" height="80.0" rx="4" fill="#0ca30c" fill-opacity="0.35" stroke="#0ca30c" stroke-width="2"/>

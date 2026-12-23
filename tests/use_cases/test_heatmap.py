@@ -8,6 +8,7 @@ from pytest_lazy_fixtures import (
     lfc,
 )
 
+from fathom.domain.atlas import Stamp
 from fathom.domain.errors import (
     HeatmapError,
     NoSourceFiles,
@@ -33,7 +34,7 @@ from fathom.use_cases.heatmap import (
 )
 from fathom.use_cases.rules.atlas import (
     CARD_MARKER,
-    stamped,
+    FOLDER_MARKER,
 )
 from tests.use_cases.fakes import MemoryGit
 
@@ -567,52 +568,48 @@ class TestPublishAtlas:
 @pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)
 @pytest.mark.parametrize("diagram_presenter", [lf("diagram_replies")], indirect=True)
 class TestPageStamps:
-    """A page carries the date and commit it last changed at, kept by a later rating that doesn't change it."""
+    """Every card and folder page carries the snapshot of the rating that wrote it, and a new snapshot rewrites it."""
 
-    def test_a_later_rating_that_changes_nothing_keeps_the_stamps(
+    def test_each_page_gets_the_ratings_snapshot(
         self,
         fs,
-        memory_fs,
         diagram_presenter,
         atlas_presenter,
         heatmap,
         policy,
         atlas_folder,
     ):
-        atlas_presenter.card.side_effect = lambda card: "%s\n# %s\n" % (stamped(CARD_MARKER, card.stamp), card.module)
         publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
-        later = heatmap.model_copy(update={"sha": "def5678", "generated_at": "2027-01-04"})
-        update = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {})
-        assert update.written == []
-        assert memory_fs.read_text(atlas_folder + "/tools.md").startswith(
-            "<!-- fathom:card updated=%s sha=abc1234 -->" % heatmap.generated_at
-        )
+        stamps = {call.args[0].stamp for call in atlas_presenter.card.call_args_list}
+        stamps |= {call.args[0].stamp for call in atlas_presenter.folder_page.call_args_list}
+        assert stamps == {
+            Stamp(
+                updated_at=heatmap.generated_at,
+                sha="abc1234",
+            ),
+        }
 
-    def test_a_changed_page_takes_the_new_stamp(
+    def test_a_new_snapshot_rewrites_every_page(
         self,
         fs,
-        memory_fs,
         diagram_presenter,
         atlas_presenter,
         heatmap,
         policy,
         atlas_folder,
     ):
-        atlas_presenter.card.side_effect = lambda card: "%s\n# %s\n" % (stamped(CARD_MARKER, card.stamp), card.module)
-        publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
-        atlas_presenter.card.side_effect = lambda card: (
-            "%s\n# %s, changed\n"
+        atlas_presenter.card.side_effect = lambda card: "%s\n# %s at %s\n" % (CARD_MARKER, card.module, card.stamp.sha)
+        atlas_presenter.folder_page.side_effect = lambda page: (
+            "%s\n# %s at %s\n"
             % (
-                stamped(CARD_MARKER, card.stamp),
-                card.module,
+                FOLDER_MARKER,
+                page.folder,
+                page.stamp.sha,
             )
         )
-        later = heatmap.model_copy(update={"sha": "def5678", "generated_at": "2027-01-04"})
-        update = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {})
-        assert "tools.md" in update.written
-        assert memory_fs.read_text(atlas_folder + "/tools.md") == (
-            "<!-- fathom:card updated=2027-01-04 sha=def5678 -->\n# tools, changed\n"
-        )
+        first = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
+        later = heatmap.model_copy(update={"sha": "def5678"})
+        assert publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {}) == first
 
 
 @pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)

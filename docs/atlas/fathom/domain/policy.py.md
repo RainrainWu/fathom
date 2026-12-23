@@ -1,7 +1,7 @@
-<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
+<!-- fathom:card -->
 # `fathom/domain/policy.py`
 
-_Last updated 2026-12-23 at `0f25a14`._
+_Last updated 2026-12-23 at `315bdbf`._
 
 🟡 **Moderate 33** · 398 lines in 1 file
 
@@ -38,7 +38,7 @@ Minor: 🧪 `narrow-tests` 1.1.
 ## Tests
 
 - 6 of 10 functions are reached by a test (60%).
-- 6 linked test files, 761 lines (1.91 per source line).
+- 6 linked test files, 745 lines (1.87 per source line).
 - By scale: unit 6.
 
 Functions no test reaches, largest first:

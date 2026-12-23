@@ -19,7 +19,6 @@ from fathom.domain.atlas import (
     IndexRow,
     ModuleCard,
     PageRow,
-    Stamp,
 )
 from fathom.domain.policy import (
     Band,
@@ -40,37 +39,12 @@ from fathom.use_cases.rules.labels import (
 
 CARD_MARKER = "<!-- fathom:card -->"
 FOLDER_MARKER = "<!-- fathom:folder -->"
-# only a file that starts with one, stamped or not, is ever rewritten or deleted
-PAGE_MARKERS = (CARD_MARKER.removesuffix("-->"), FOLDER_MARKER.removesuffix("-->"))
+PAGE_MARKERS = (CARD_MARKER, FOLDER_MARKER)  # only a file that starts with one is ever rewritten or deleted
 INDEX = "README.md"
 DIAGRAM = "risk-heatmap.svg"
 INDEX_FINGERPRINT = re.compile(r"<!-- fathom:atlas fingerprint=([0-9a-f]{12}) -->")
-PAGE_STAMP = re.compile(r"^<!-- fathom:(?:card|folder) updated=(\S+) sha=(\w+) -->")
 SUMMARY_LINE = re.compile(r"^> (.+)$", re.MULTILINE)
 ROOT_KEY = "."
-
-
-def stamped(
-    marker: str,
-    stamp: Optional[Stamp],
-) -> str:
-    """A page's `marker`, carrying its `stamp` when it has one (PAGE_STAMP reads it back)."""
-    if stamp is None:
-        return marker
-    return marker.removesuffix(" -->") + " updated=%s sha=%s -->" % (stamp.updated_at, stamp.sha)
-
-
-def page_stamp(
-    text: Optional[str],
-) -> Optional[Stamp]:
-    """The stamp of a page's `text`, if its marker carries one."""
-    found = PAGE_STAMP.match(text or "")
-    if found is None:
-        return None
-    return Stamp(
-        updated_at=found.group(1),
-        sha=found.group(2),
-    )
 
 
 def card_path(

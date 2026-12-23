@@ -1,9 +1,9 @@
-<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
+<!-- fathom:card -->
 # `fathom/adaptor`
 
-_Last updated 2026-12-23 at `0f25a14`._
+_Last updated 2026-12-23 at `315bdbf`._
 
-🟢 **Low 20** · 500 lines in 1 file
+🟢 **Low 20** · 499 lines in 1 file
 
 | Aspect | Score |
 |---|---|
@@ -40,15 +40,15 @@ Minor: 🌀 `tangled` 0.5.
 ## Tests
 
 - 39 of 39 functions are reached by a test (100%).
-- 3 linked test files, 238 lines (0.48 per source line).
+- 3 linked test files, 237 lines (0.47 per source line).
 - By scale: unit 3.
 
 ## Hot spots
 
 | Function | Where | Lines | Complexity |
 |---|---|---|---|
-| `tile` | `fathom/adaptor/presenters.py:227` | 42 | 5 |
-| `report` | `fathom/adaptor/presenters.py:321` | 34 | 7 |
-| `squarify` | `fathom/adaptor/presenters.py:88` | 29 | 8 |
-| `svg` | `fathom/adaptor/presenters.py:293` | 19 | 7 |
-| `card_tests` | `fathom/adaptor/presenters.py:454` | 21 | 6 |
+| `tile` | `fathom/adaptor/presenters.py:226` | 42 | 5 |
+| `report` | `fathom/adaptor/presenters.py:320` | 34 | 7 |
+| `squarify` | `fathom/adaptor/presenters.py:87` | 29 | 8 |
+| `svg` | `fathom/adaptor/presenters.py:292` | 19 | 7 |
+| `card_tests` | `fathom/adaptor/presenters.py:453` | 21 | 6 |

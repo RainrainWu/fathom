@@ -1,7 +1,7 @@
-<!-- fathom:card updated=2026-12-23 sha=0f25a14 -->
+<!-- fathom:card -->
 # `fathom/external/environment.py`
 
-_Last updated 2026-12-23 at `0f25a14`._
+_Last updated 2026-12-23 at `315bdbf`._
 
 🟢 **Low 13** · 55 lines in 1 file
 
