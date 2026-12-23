@@ -39,7 +39,7 @@ Minor: 🌀 `intricate-logic` 0.3.
 ## Tests
 
 - 11 of 11 functions are reached by a test (100%).
-- 3 linked test files, 374 lines (1.25 per source line).
+- 3 linked test files, 372 lines (1.24 per source line).
 - By scale: unit 3.
 
 ## Hot spots

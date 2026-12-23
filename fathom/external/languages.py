@@ -187,6 +187,24 @@ def command_names(
     return commands
 
 
+def hooked_methods(
+    code: str,
+    found: list[tuple[str, int, int]],
+    profile: Profile,
+) -> dict[str, str]:
+    """{each method of `code` a hook decorator hands to a framework: its class}."""
+    if profile.hook is None:
+        return {}
+    lines, hooks = code.splitlines(), {}
+    starts = {name: first for name, first, _ in found}
+    for owner, (methods, _) in class_methods(code, found, profile).items():
+        for method in methods:
+            first = starts[method]
+            if any(profile.hook.match(line) for line in lines[decorated_from(lines, first, profile) : first]):
+                hooks[method] = owner
+    return hooks
+
+
 def constructor_calls(
     code: str,
     found: list[tuple[str, int, int]],
@@ -523,6 +541,7 @@ class LanguageGateway(SourceLanguage):
             paths=named_paths(text, self.profile),
             words=named_words(text, self.profile),
             commands=command_names(text, found, self.profile),
+            hooks=hooked_methods(code, found, self.profile),
             imports=import_list(text, self.profile),
             refs=used_names(code + tests, self.profile),
             test_refs=used_names(tests, self.profile),
