@@ -8,6 +8,7 @@ from pytest_lazy_fixtures import (
     lfc,
 )
 
+from fathom.domain.atlas import Stamp
 from fathom.domain.errors import (
     HeatmapError,
     NoSourceFiles,
@@ -31,7 +32,10 @@ from fathom.use_cases.heatmap import (
     signals_of,
     summarize_heatmap,
 )
-from fathom.use_cases.rules.atlas import CARD_MARKER
+from fathom.use_cases.rules.atlas import (
+    CARD_MARKER,
+    FOLDER_MARKER,
+)
 from tests.use_cases.fakes import MemoryGit
 
 
@@ -559,6 +563,53 @@ class TestPublishAtlas:
             publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
         assert memory_fs.read_text(atlas_folder + "/README.md") == "# Our docs\n"
         fs.write_text.assert_not_called()
+
+
+@pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)
+@pytest.mark.parametrize("diagram_presenter", [lf("diagram_replies")], indirect=True)
+class TestPageStamps:
+    """Every card and folder page carries the snapshot of the rating that wrote it, and a new snapshot rewrites it."""
+
+    def test_each_page_gets_the_ratings_snapshot(
+        self,
+        fs,
+        diagram_presenter,
+        atlas_presenter,
+        heatmap,
+        policy,
+        atlas_folder,
+    ):
+        publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
+        stamps = {call.args[0].stamp for call in atlas_presenter.card.call_args_list}
+        stamps |= {call.args[0].stamp for call in atlas_presenter.folder_page.call_args_list}
+        assert stamps == {
+            Stamp(
+                updated_at=heatmap.generated_at,
+                sha="abc1234",
+            ),
+        }
+
+    def test_a_new_snapshot_rewrites_every_page(
+        self,
+        fs,
+        diagram_presenter,
+        atlas_presenter,
+        heatmap,
+        policy,
+        atlas_folder,
+    ):
+        atlas_presenter.card.side_effect = lambda card: "%s\n# %s at %s\n" % (CARD_MARKER, card.module, card.stamp.sha)
+        atlas_presenter.folder_page.side_effect = lambda page: (
+            "%s\n# %s at %s\n"
+            % (
+                FOLDER_MARKER,
+                page.folder,
+                page.stamp.sha,
+            )
+        )
+        first = publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, heatmap, policy, {})
+        later = heatmap.model_copy(update={"sha": "def5678"})
+        assert publish_atlas(fs, diagram_presenter, atlas_presenter, atlas_folder, later, policy, {}) == first
 
 
 @pytest.mark.parametrize("ratings", [lf("atlas_ratings")], indirect=True)

@@ -1,7 +1,9 @@
 <!-- fathom:card -->
 # `fathom/adaptor`
 
-🟢 **Low 21** · 486 lines in 1 file
+_Last updated 2026-12-23 at `e032967`._
+
+🟢 **Low 21** · 499 lines in 1 file
 
 | Aspect | Score |
 |---|---|
@@ -16,10 +18,10 @@
 
 | Label | Points | Aspect | Evidence |
 |---|---|---|---|
-| 🧪 `untested` | `██▋` 13.3 | Unverified | 38 of 38 functions linked to tests |
+| 🧪 `untested` | `██▋` 13.3 | Unverified | 39 of 39 functions linked to tests |
 | 🧪 `narrow-tests` | `▋` 3.2 | Unverified | its linked tests reach one scale at most |
 | 💼 `core-dependency` | `▍` 2.1 | Business Impact, Side Effects | 1 module depends on it |
-| 💼 `large-module` | `▍` 1.8 | Business Impact | 7% of the repository's code |
+| 💼 `large-module` | `▍` 1.9 | Business Impact | 7% of the repository's code |
 
 Minor: 🌀 `tangled` 0.5.
 
@@ -37,16 +39,16 @@ Minor: 🌀 `tangled` 0.5.
 
 ## Tests
 
-- 38 of 38 functions are reached by a test (100%).
-- 3 linked test files, 225 lines (0.46 per source line).
+- 39 of 39 functions are reached by a test (100%).
+- 3 linked test files, 231 lines (0.46 per source line).
 - By scale: unit 3.
 
 ## Hot spots
 
 | Function | Where | Lines | Complexity |
 |---|---|---|---|
-| `tile` | `fathom/adaptor/presenters.py:225` | 42 | 5 |
-| `report` | `fathom/adaptor/presenters.py:319` | 34 | 7 |
-| `squarify` | `fathom/adaptor/presenters.py:86` | 29 | 8 |
-| `svg` | `fathom/adaptor/presenters.py:291` | 19 | 7 |
-| `card_tests` | `fathom/adaptor/presenters.py:452` | 21 | 6 |
+| `tile` | `fathom/adaptor/presenters.py:226` | 42 | 5 |
+| `report` | `fathom/adaptor/presenters.py:320` | 34 | 7 |
+| `squarify` | `fathom/adaptor/presenters.py:87` | 29 | 8 |
+| `svg` | `fathom/adaptor/presenters.py:292` | 19 | 7 |
+| `card_tests` | `fathom/adaptor/presenters.py:453` | 21 | 6 |

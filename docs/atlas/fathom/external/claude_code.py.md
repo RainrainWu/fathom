@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/external/claude_code.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟢 **Low 12** · 300 lines in 1 file
 
 | Aspect | Score |

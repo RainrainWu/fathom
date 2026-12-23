@@ -8,7 +8,7 @@ and number so colour is never the only signal; N/A is grey. `FATHOM` is the comm
 `FATHOM publish <OUT>/data.json [--judgement <OUT>/judgement.json] [--atlas docs/atlas]` writes:
 
 - **`README.md`, the root page:** the repository's one-sentence summary as a quote, the heat map image, a caption
-  (ref, commit, date, "heuristics, not a verdict"), the modules at High or Critical with the three labels that most
+  (ref, commit, "heuristics, not a verdict"), the modules at High or Critical with the three labels that most
   drive each ([rate.md](rate.md#labels)), each linked to its card, then every module as a folder tree (each folder with
   the worst band of its modules and how many of them each label drives, linked to its page; each module linked to its
   card), and the band legend.
@@ -31,9 +31,14 @@ and number so colour is never the only signal; N/A is grey. `FATHOM` is the comm
 folder (no judgement, or none for it) keeps the one its page shows, checked again; a page without one starts with the
 table.
 
-**Refreshing.** Cards and folder pages hold no commit or date, so a refresh rewrites only the pages that changed. The
-root page keeps a fingerprint of the repository's name, ref, ratings, labels, summary and cards, and is rewritten,
-with the SVG, only when it changes, so a scheduled refresh opens no pull request.
+**Last updated.** Every page says under its title which snapshot fathom last wrote it from: "_Last updated
+2026-12-23 at `abc1234`._", the date and commit of the rating. A hand edit is not an update: the next refresh
+rewrites the page.
+
+**Refreshing.** Each page is rewritten when its text changes. A rating of a new commit, or a new day, stamps every
+page, so a scheduled refresh opens a pull request each time it rates a new commit. A second refresh of the same
+snapshot writes nothing. The root page keeps a fingerprint of the repository's name, ref, ratings, labels, summary
+and cards, and is rewritten, with the SVG, only when it changes.
 
 **What it never touches.** A card or folder page whose module or folder is gone is deleted, but only a Markdown file
 that starts with `<!-- fathom:card -->` or `<!-- fathom:folder -->` is ever rewritten or deleted, so the folder can

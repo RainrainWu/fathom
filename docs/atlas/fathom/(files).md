@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/(files)`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟢 **Low 24** · 292 lines in 2 files
 
 | Aspect | Score |

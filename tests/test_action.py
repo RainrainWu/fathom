@@ -62,10 +62,10 @@ class TestInputsAndCheckout:
 
 
 class TestRiskHeatMap:
-    """The atlas without the agent: its folder holds the heat map and the pages, changed only when the map changes."""
+    """The atlas without the agent: its folder holds the heat map and the pages, rewritten for each new snapshot."""
 
     @pytest.mark.parametrize("workspace", [lf("two_modules_workspace")], indirect=True)
-    def test_the_atlas_changes_only_on_a_real_change(
+    def test_the_atlas_changes_only_on_a_new_snapshot(
         self,
         action_run,
         action,
@@ -94,9 +94,11 @@ class TestRiskHeatMap:
                 workspace.path,
             ).name
         )
-        workspace.commit("docs: heat map")
         action.run()
         assert action.outputs()["changed"] == "false"
+        workspace.commit("docs: heat map")
+        action.run()
+        assert action.outputs()["changed"] == "true"
         assert fake_bin.claude_invocation() is None
 
 

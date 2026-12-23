@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/external/git.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟢 **Low 8** · 140 lines in 1 file
 
 | Aspect | Score |

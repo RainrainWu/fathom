@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/external/language_profiles.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟢 **Low 21** · 233 lines in 1 file
 
 | Aspect | Score |

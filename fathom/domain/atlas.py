@@ -8,6 +8,7 @@ from typing import (
 from pydantic import (
     BaseModel,
     BeforeValidator,
+    ConfigDict,
 )
 
 from fathom.domain.policy import (
@@ -45,6 +46,17 @@ class CardLink(BaseModel):
     link: Optional[str] = None
 
 
+class Stamp(BaseModel):
+    """The snapshot a page was written from: the date and the commit of its rating."""
+
+    model_config = ConfigDict(
+        frozen=True,
+    )
+
+    updated_at: str
+    sha: str
+
+
 class ModuleCard(BaseModel):
     """One module's card: scores, size, labels, dependencies both ways, tests, untested functions and hot spots."""
 
@@ -62,6 +74,7 @@ class ModuleCard(BaseModel):
     untested: list[ModuleFunction] = []  # largest first
     more_untested: Count = 0
     hot_spots: list[ModuleFunction] = []  # the longest and most complex, worst first
+    stamp: Optional[Stamp] = None
 
 
 class IndexRow(BaseModel):
@@ -110,6 +123,7 @@ class FolderPage(BaseModel):
     summary: Summary = None
     index: str  # the atlas's root page, relative to this page
     rows: list[PageRow] = []
+    stamp: Optional[Stamp] = None
 
 
 class AtlasUpdate(BaseModel):

@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/external/cli.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟢 **Low 12** · 431 lines in 1 file
 
 | Aspect | Score |
@@ -48,7 +50,7 @@ Minor: 🧪 `untested` 0.4.
 ## Tests
 
 - 26 of 27 functions are reached by a test (96%).
-- 6 linked test files, 834 lines (1.94 per source line).
+- 6 linked test files, 835 lines (1.94 per source line).
 - By scale: e2e 2, unit 4.
 
 Functions no test reaches, largest first:

@@ -17,6 +17,7 @@ from fathom.adaptor.presenters import (
     label_name,
     view,
 )
+from fathom.domain.atlas import Stamp
 from fathom.domain.view import Template
 from fathom.external.templates import (
     TEMPLATES,
@@ -268,6 +269,25 @@ class TestMarkdownAtlasPresenter:
         assert "\n\nMinor: " + ", ".join(f"{label_name(label)} {label.weight:.1f}" for label in card.minor) in text
         assert "\n\nMinor: 🧪 `untested` 20.0" in text
 
+    def test_a_stamped_card_names_its_snapshot(
+        self,
+        rating,
+        policy,
+        renderer,
+    ):
+        card = module_card(rating, set(), policy).model_copy(
+            update={
+                "stamp": Stamp(
+                    updated_at="2026-12-23",
+                    sha="abc1234",
+                ),
+            },
+        )
+        text = MarkdownAtlasPresenter(
+            renderer,
+        ).card(card)
+        assert text.startswith("<!-- fathom:card -->\n# `src/api`\n\n_Last updated 2026-12-23 at `abc1234`._\n\n")
+
     def test_the_index_rolls_up_each_folder(
         self,
         heatmap,
@@ -278,6 +298,7 @@ class TestMarkdownAtlasPresenter:
         ).index(atlas_index(heatmap, {}))
         assert text.startswith("<!-- fathom:atlas fingerprint=")
         assert "`main` at `abc1234`" in text
+        assert "\n# Atlas of demo\n\n_Last updated %s at `abc1234`._\n" % heatmap.generated_at in text
         assert "| **[`src/`](src/README.md)** | 🔴 Critical · 2 modules | `untested` ×2, `writes-data` ×1 |" in text
         assert "| &nbsp;&nbsp;[`api`](src/api.md) | 🔴 90 | `writes-data`, `untested` |" in text
 

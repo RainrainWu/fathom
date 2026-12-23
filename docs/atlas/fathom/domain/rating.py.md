@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/domain/rating.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟡 **Moderate 45** · 348 lines in 1 file
 
 | Aspect | Score |

@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/domain/errors.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟡 **Moderate 42** · 33 lines in 1 file
 
 | Aspect | Score |

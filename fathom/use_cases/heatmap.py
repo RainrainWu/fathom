@@ -11,7 +11,10 @@ from collections.abc import (
 )
 from typing import Optional
 
-from fathom.domain.atlas import AtlasUpdate
+from fathom.domain.atlas import (
+    AtlasUpdate,
+    Stamp,
+)
 from fathom.domain.errors import (
     HeatmapError,
     NoSourceFiles,
@@ -652,12 +655,18 @@ def atlas_pages(
     summaries: Mapping[str, str],
     texts: Mapping[str, str],
 ) -> dict[str, str]:
-    """{path in the atlas: text} of every card and folder page; a folder keeps its summary when `summaries` has none."""
-    carded = {module.name for module in heatmap.modules}
-    pages = {card_path(module.name): presenter.card(module_card(module, carded, policy)) for module in heatmap.modules}
+    """{path in the atlas: text} of every page, stamped with the rating's snapshot; a folder keeps its summary."""
+    carded, pages = {module.name for module in heatmap.modules}, {}
+    stamp = Stamp(
+        updated_at=heatmap.generated_at,
+        sha=heatmap.sha,
+    )
+    for module in heatmap.modules:
+        card = module_card(module, carded, policy).model_copy(update={"stamp": stamp})
+        pages[card_path(module.name)] = presenter.card(card)
     for folder in page_folders(heatmap):
-        summary = folder_summary(folder, summaries, texts.get(page_path(folder)))
-        pages[page_path(folder)] = presenter.folder_page(folder_page(folder, heatmap.modules, summary))
+        page = folder_page(folder, heatmap.modules, folder_summary(folder, summaries, texts.get(page_path(folder))))
+        pages[page_path(folder)] = presenter.folder_page(page.model_copy(update={"stamp": stamp}))
     return pages
 
 

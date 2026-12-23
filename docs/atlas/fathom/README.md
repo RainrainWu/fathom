@@ -1,12 +1,14 @@
 <!-- fathom:folder -->
 # `fathom/`
 
+_Last updated 2026-12-23 at `e032967`._
+
 > The fathom package: the domain models, the use cases and their rules, the presenters and the gateways to git, GitHub Actions, Claude Code and files, layered so imports point inward.
 
 | Module | Risk | What drives it |
 |---|---|---|
-| [`domain/`](domain/README.md) | 🟠 High 66 · 6 modules | `core-dependency` ×6, `narrow-tests` ×3, `large-module` ×2 |
 | [`use_cases`](use_cases.md) | 🟠 High 60 | `core-dependency`, `large-module`, `untested` |
+| [`domain/`](domain/README.md) | 🟡 Moderate 45 · 6 modules | `core-dependency` ×6, `narrow-tests` ×4, `large-module` ×3 |
 | [`external/`](external/README.md) | 🟡 Moderate 31 · 12 modules | `core-dependency` ×12, `narrow-tests` ×8, `large-module` ×6 |
 | [`(files)`](%28files%29.md) | 🟢 Low 24 | `core-dependency`, `untested`, `large-module` |
 | [`adaptor`](adaptor.md) | 🟢 Low 21 | `untested`, `narrow-tests`, `core-dependency` |

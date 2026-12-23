@@ -1,6 +1,8 @@
 <!-- fathom:card -->
 # `fathom/domain/policy.py`
 
+_Last updated 2026-12-23 at `e032967`._
+
 🟡 **Moderate 27** · 398 lines in 1 file
 
 | Aspect | Score |
@@ -34,7 +36,7 @@
 ## Tests
 
 - 10 of 10 functions are reached by a test (100%).
-- 9 linked test files, 1087 lines (2.73 per source line).
+- 9 linked test files, 997 lines (2.50 per source line).
 - By scale: unit 9.
 
 ## Hot spots
