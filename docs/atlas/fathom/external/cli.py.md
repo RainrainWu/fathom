@@ -48,7 +48,7 @@ Minor: 🧪 `untested` 0.4.
 ## Tests
 
 - 26 of 27 functions are reached by a test (96%).
-- 6 linked test files, 904 lines (2.10 per source line).
+- 6 linked test files, 834 lines (1.94 per source line).
 - By scale: e2e 2, unit 4.
 
 Functions no test reaches, largest first:

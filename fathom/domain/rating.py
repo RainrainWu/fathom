@@ -127,6 +127,7 @@ class FileSyntax(BaseModel):
     paths: frozenset[str] = frozenset()  # source file paths its string literals name ("scripts/check.py")
     words: frozenset[str] = frozenset()  # the single words its string literals hold ("rate", "--depth")
     commands: dict[str, str] = {}  # a command's name as typed ("max-turns") -> the function it runs
+    hooks: dict[str, str] = {}  # a method a framework calls, not by name (a validator) -> its class
 
 
 class LineCoverage(BaseModel):

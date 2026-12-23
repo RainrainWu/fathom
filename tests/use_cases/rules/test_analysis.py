@@ -392,6 +392,44 @@ class TestTestsThatNameAPath:
 
 @pytest.mark.parametrize(
     "source_files",
+    [[{"path": "src/models.py", "loc": 10}, {"path": "tests/test_models.py", "loc": 5, "is_test": True}]],
+    indirect=True,
+)
+class TestHooksReachedThroughTheirClass:
+    """A linked test that names a class reaches its hooks, the methods a framework calls; an unlinked one doesn't."""
+
+    @pytest.mark.parametrize(
+        ("refs", "links", "reached"),
+        [
+            (frozenset({"Judgement"}), {"tests/test_models.py": {"src/models.py"}}, True),
+            (frozenset({"Scores"}), {"tests/test_models.py": {"src/models.py"}}, False),
+            (frozenset({"Judgement"}), {}, False),
+        ],
+        ids=["its class", "another class", "unlinked"],
+    )
+    def test_naming_the_class_reaches_its_hooks(
+        self,
+        source_files,
+        refs,
+        links,
+        reached,
+    ):
+        syntax = {
+            "src/models.py": FileSyntax(
+                defs=("keep_valid_entries", "helper"),
+                hooks={"keep_valid_entries": "Judgement"},
+            ),
+            "tests/test_models.py": FileSyntax(
+                defs=("test_judgement",),
+                refs=refs,
+            ),
+        }
+        tested = knowledge_graph(source_files, syntax, links, set()).tested
+        assert ("src/models.py::keep_valid_entries" in tested, "src/models.py::helper" in tested) == (reached, False)
+
+
+@pytest.mark.parametrize(
+    "source_files",
     [[{"path": "src/cli.py", "loc": 10}, {"path": "tests/test_cli.py", "loc": 5, "is_test": True}]],
     indirect=True,
 )

@@ -37,8 +37,8 @@ Minor: 💼 `large-module` 1.2, 🌀 `tangled` 0.4.
 ## Tests
 
 - 6 of 6 functions are reached by a test (100%).
-- 4 linked test files, 675 lines (6.19 per source line).
-- By scale: e2e 1, unit 3.
+- 5 linked test files, 830 lines (7.62 per source line).
+- By scale: e2e 1, unit 4.
 
 ## Hot spots
 

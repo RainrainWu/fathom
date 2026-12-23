@@ -952,6 +952,32 @@ def python_commands():
 
 
 @pytest.fixture
+def python_model_hooks():
+    """A pydantic model's validators and property, a static and a class method, and a plain method and function."""
+    return (
+        "class Judgement(BaseModel):\n"
+        "    @model_validator(mode='before')\n"
+        "    @classmethod\n"
+        "    def keep_valid_entries(cls, data):\n"
+        "        return data\n\n"
+        "    @property\n"
+        "    def size(self):\n"
+        "        return 1\n\n"
+        "    @staticmethod\n"
+        "    def parse(text):\n"
+        "        return text\n\n"
+        "    @classmethod\n"
+        "    def empty(cls):\n"
+        "        return cls()\n\n"
+        "    def plain(self):\n"
+        "        return 2\n\n\n"
+        "@cache\n"
+        "def loose():\n"
+        "    return 3\n"
+    )
+
+
+@pytest.fixture
 def python_word_strings():
     """Python source whose strings hold single words, a phrase and a path."""
     return 'ARGS = ["rate", "--depth", \'2\', "two words", "src/a.py"]\n'

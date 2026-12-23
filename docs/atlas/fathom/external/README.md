@@ -8,8 +8,8 @@
 | [`agent_guard.py`](agent_guard.py.md) | 🟡 Moderate 31 | `business-critical`, `core-dependency`, `intricate-logic` |
 | [`language_profiles.py`](language_profiles.py.md) | 🟢 Low 21 | `core-dependency`, `large-module` |
 | [`filesystem.py`](filesystem.py.md) | 🟢 Low 16 | `writes-data`, `core-dependency`, `narrow-tests` |
+| [`languages.py`](languages.py.md) | 🟢 Low 14 | `core-dependency`, `large-module`, `untested` |
 | [`environment.py`](environment.py.md) | 🟢 Low 13 | `core-dependency`, `narrow-tests` |
-| [`languages.py`](languages.py.md) | 🟢 Low 13 | `core-dependency`, `large-module`, `narrow-tests` |
 | [`claude_code.py`](claude_code.py.md) | 🟢 Low 12 | `core-dependency`, `writes-data`, `launches-jobs` |
 | [`cli.py`](cli.py.md) | 🟢 Low 12 | `core-dependency`, `large-module`, `tangled` |
 | [`cobertura.py`](cobertura.py.md) | 🟢 Low 10 | `core-dependency`, `large-module` |
