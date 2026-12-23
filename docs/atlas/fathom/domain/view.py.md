@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/domain/view.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟡 **Moderate 25** · 26 lines in 1 file
 

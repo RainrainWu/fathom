@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/external/cobertura.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 10** · 121 lines in 1 file
 

@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/external/github_actions.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 8** · 31 lines in 1 file
 

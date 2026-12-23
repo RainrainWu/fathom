@@ -1,16 +1,16 @@
 <!-- fathom:folder -->
 # `fathom/domain/`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 > The pydantic data models and enumerations of the risk model, the code read, the ratings and heat map, a judgement, the atlas and a CI run; every invariant is a validator.
 
 | Module | Risk | What drives it |
 |---|---|---|
-| [`rating.py`](rating.py.md) | 🔴 Critical 80 | `untested`, `core-dependency`, `silent-failures` |
+| [`rating.py`](rating.py.md) | 🟡 Moderate 45 | `core-dependency`, `silent-failures`, `large-module` |
 | [`errors.py`](errors.py.md) | 🟡 Moderate 42 | `core-dependency`, `untested`, `intricate-logic` |
 | [`run.py`](run.py.md) | 🟡 Moderate 37 | `core-dependency` |
-| [`policy.py`](policy.py.md) | 🟡 Moderate 33 | `core-dependency`, `untested`, `large-module` |
+| [`policy.py`](policy.py.md) | 🟡 Moderate 27 | `core-dependency`, `large-module`, `narrow-tests` |
 | [`view.py`](view.py.md) | 🟡 Moderate 25 | `core-dependency` |
 | [`atlas.py`](atlas.py.md) | 🟢 Low 14 | `core-dependency`, `narrow-tests`, `large-module` |
 

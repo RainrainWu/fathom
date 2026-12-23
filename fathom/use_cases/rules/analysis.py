@@ -280,7 +280,7 @@ def tested_functions(
     links: dict[str, set[str]],
     reexports: Container[str],
 ) -> defaultdict[str, set[str]]:
-    """{function's qualified name: the `tests` (paths) that reach its file and name it}."""
+    """{function's qualified name: the `tests` (paths) that reach its file and name it, or name the class of its hook}."""
     tested = defaultdict(set)
     for test in tests:
         targets = set(links.get(test, ()))
@@ -294,6 +294,9 @@ def tested_functions(
             for command, function in syntax[target].commands.items():
                 if command in syntax[test].words:
                     tested["%s::%s" % (target, function)].add(test)
+            for method, owner in syntax[target].hooks.items():
+                if owner in syntax[test].refs:
+                    tested["%s::%s" % (target, method)].add(test)
     return tested
 
 

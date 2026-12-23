@@ -380,6 +380,26 @@ class TestPythonCommands:
         assert profile.command is None
 
 
+class TestPythonHooks:
+    """A method a decorator hands to a framework is a hook of its class; static, class and plain methods are not."""
+
+    def test_the_hooks_and_their_classes(
+        self,
+        python_model_hooks,
+    ):
+        syntax = LanguageGateway(
+            PYTHON,
+        ).syntax(python_model_hooks)
+        assert syntax.hooks == {"keep_valid_entries": "Judgement", "size": "Judgement"}
+
+    @pytest.mark.parametrize("profile", [GO, RUST], ids=["go", "rust"])
+    def test_go_and_rust_have_no_hooks(
+        self,
+        profile,
+    ):
+        assert profile.hook is None
+
+
 class TestPythonSubclassMethods:
     """A function that names a subclass reaches its methods, which its base class may call; a plain class's don't."""
 

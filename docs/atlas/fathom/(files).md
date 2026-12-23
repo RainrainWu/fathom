@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/(files)`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 24** · 292 lines in 2 files
 
@@ -38,7 +38,7 @@ Minor: 🌀 `tangled` 0.3.
 ## Tests
 
 - 5 of 7 functions are reached by a test (71%).
-- 4 linked test files, 643 lines (2.20 per source line).
+- 4 linked test files, 637 lines (2.18 per source line).
 - By scale: e2e 1, unit 3.
 
 Functions no test reaches, largest first:

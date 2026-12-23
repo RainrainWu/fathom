@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/external/templates.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 8** · 49 lines in 1 file
 
@@ -35,7 +35,7 @@ Minor: 🌀 `tangled` 0.3.
 ## Tests
 
 - 5 of 5 functions are reached by a test (100%).
-- 3 linked test files, 311 lines (6.35 per source line).
+- 3 linked test files, 309 lines (6.30 per source line).
 - By scale: unit 3.
 
 ## Hot spots

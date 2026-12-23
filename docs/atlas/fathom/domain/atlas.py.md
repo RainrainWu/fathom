@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/domain/atlas.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 14** · 108 lines in 1 file
 
@@ -37,7 +37,7 @@ Minor: 🌀 `tangled` 0.4.
 ## Tests
 
 - 1 of 1 function is reached by a test (100%).
-- 1 linked test file, 341 lines (3.16 per source line).
+- 1 linked test file, 227 lines (2.10 per source line).
 - By scale: unit 1.
 
 ## Hot spots

@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/external/claude_code.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟢 **Low 12** · 300 lines in 1 file
 
@@ -41,7 +41,7 @@ Minor: 🌀 `intricate-logic` 0.3.
 ## Tests
 
 - 11 of 11 functions are reached by a test (100%).
-- 3 linked test files, 374 lines (1.25 per source line).
+- 3 linked test files, 372 lines (1.24 per source line).
 - By scale: unit 3.
 
 ## Hot spots

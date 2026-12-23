@@ -1,7 +1,7 @@
 <!-- fathom:card -->
 # `fathom/external/agent_guard.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
 🟡 **Moderate 31** · 109 lines in 1 file
 
@@ -39,8 +39,8 @@ Minor: 💼 `large-module` 1.2, 🌀 `tangled` 0.4.
 ## Tests
 
 - 6 of 6 functions are reached by a test (100%).
-- 4 linked test files, 676 lines (6.20 per source line).
-- By scale: e2e 1, unit 3.
+- 5 linked test files, 831 lines (7.62 per source line).
+- By scale: e2e 1, unit 4.
 
 ## Hot spots
 

@@ -1,9 +1,9 @@
 <!-- fathom:card -->
 # `fathom/use_cases`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
-🟠 **High 60** · 2655 lines in 10 files
+🟠 **High 60** · 2658 lines in 10 files
 
 | Aspect | Score |
 |---|---|
@@ -53,7 +53,7 @@ Minor: 🧪 `no-integration-tests` 2.6, 🧪 `narrow-tests` 1.3, 🌀 `tangled` 
 ## Tests
 
 - 157 of 203 functions are reached by a test (77%).
-- 17 linked test files, 2999 lines (1.13 per source line).
+- 17 linked test files, 2795 lines (1.05 per source line).
 - By scale: unit 17.
 
 Functions no test reaches, largest first:
@@ -74,6 +74,6 @@ _41 more._
 |---|---|---|---|
 | `module_facts` | `fathom/use_cases/heatmap.py:356` | 49 | 19 |
 | `split_modules` | `fathom/use_cases/rules/analysis.py:158` | 39 | 17 |
-| `knowledge_graph` | `fathom/use_cases/rules/analysis.py:347` | 28 | 19 |
+| `knowledge_graph` | `fathom/use_cases/rules/analysis.py:350` | 28 | 19 |
 | `publish_atlas` | `fathom/use_cases/heatmap.py:673` | 36 | 14 |
 | `rate` | `fathom/use_cases/heatmap.py:515` | 42 | 10 |

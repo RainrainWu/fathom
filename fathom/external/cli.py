@@ -85,8 +85,8 @@ LANGUAGES = tuple(
 CHECKOUT = FS.parent(FS.parent(FS.parent(FS.real_path(__file__))))
 SKILLS_DIR = FS.join(CHECKOUT, ".claude", "skills")
 PACKAGE_DIR = FS.join(CHECKOUT, "fathom")
-HELP = """Rate how risky each sub-module of a repository is to change, and put the heat map into its README: the
-first layer of the repository's atlas.
+HELP = """Map a repository: rate how risky each sub-module is to change, and write its atlas, a folder of pages with
+the heat map, a page per folder and a card per module.
 
 The commands marked CI are the ones the GitHub Action runs."""
 ACTION_HELP = """CI: run the atlas on a checkout, as the GitHub Action does. A run that fails reports an ::error:: and exits

@@ -1,9 +1,9 @@
 <!-- fathom:card -->
 # `fathom/external/language_profiles.py`
 
-_Last updated 2026-12-23 at `315bdbf`._
+_Last updated 2026-12-23 at `e032967`._
 
-🟢 **Low 21** · 231 lines in 1 file
+🟢 **Low 21** · 233 lines in 1 file
 
 | Aspect | Score |
 |---|---|
@@ -19,7 +19,7 @@ _Last updated 2026-12-23 at `315bdbf`._
 | Label | Points | Aspect | Evidence |
 |---|---|---|---|
 | 💼 `core-dependency` | `██▋` 13.3 | Business Impact, Side Effects | 2 modules depend on it |
-| 💼 `large-module` | `▌` 2.7 | Business Impact | 3% of the repository's code |
+| 💼 `large-module` | `▌` 2.8 | Business Impact | 3% of the repository's code |
 
 Minor: 🌀 `tangled` 0.2.
 
